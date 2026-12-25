@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 360" fill="none">
+  <defs>
+    <path id="road" d="M465 -85 C480 88 160 40 216 190 C264 308 540 162 445 421"/>
+    <g id="tree">
+      <ellipse cx="6" cy="9" rx="25" ry="23" fill="#093329" opacity=".5"/>
+      <circle r="24" fill="#228065"/>
+      <path d="M-17 17A24 24 0 0 1 17 -17Z" fill="#4dae83"/>
+      <path d="M-8 8 8 -8M1 -1V-10M-5 5H5" stroke="#17634e" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g id="car">
+      <rect x="-18" y="-34" width="40" height="78" rx="15" fill="#092923" opacity=".6"/>
+      <rect x="-19" y="-38" width="38" height="76" rx="13" fill="#ffcb47"/>
+      <path d="M-16 -24Q0 -30 16 -24L15 23Q0 29 -15 23Z" fill="#14423e"/>
+      <path d="M-15 -23Q0 -28 15 -23L9 -12H-9Z" fill="#83bdb2"/>
+      <rect x="-12" y="-14" width="24" height="31" rx="5" fill="#ffdc70"/>
+      <path stroke="white" stroke-width="4" stroke-linecap="round" d="M-13 -33h6m14 0h6"/>
+      <path stroke="#cb5331" stroke-width="4" stroke-linecap="round" d="M-14 33h6m16 0h6"/>
+      <path stroke="#ffcb47" stroke-width="4" stroke-linecap="round" d="M-22 -13h6m32 0h6"/>
+    </g>
+  </defs>
+  <path fill="#186450" d="M173 0H540V360H66Q6 293 94 220C177 147 14 89 173 0"/>
+  <path fill="#238266" d="M540 0V150Q390 241 343 161Q302 69 540 0M120 360Q180 269 265 339L290 360Z"/>
+  <use href="#road" stroke="#87caa2" stroke-width="128"/>
+  <use href="#road" stroke="#153e39" stroke-width="112"/>
+  <use href="#road" stroke="#d3efde" stroke-width="99"/>
+  <use href="#road" stroke="#244743" stroke-width="94"/>
+  <use href="#road" stroke="#d3efde" stroke-width="3" stroke-dasharray="17 15"/>
+  <use href="#car" transform="translate(333 261) rotate(89)"/>
+  <use href="#tree" transform="translate(167 25) scale(1.15)"/>
+  <use href="#tree" transform="translate(125 58) scale(.72)"/>
+  <use href="#tree" transform="translate(107 243) scale(.7)"/>
+  <use href="#tree" transform="translate(144 277) scale(1.22)"/>
+  <use href="#tree" transform="translate(495 110) scale(1.3)"/>
+  <use href="#tree" transform="translate(453 148) scale(.82)"/>
+  <use href="#tree" transform="translate(351 350) scale(.85)"/>
+  <path d="M287 40l8 -9m0 14 10 -7M228 329l8 -9m1 14 9 -7M362 156l8 -9m1 14 9 -7" stroke="#8dca99" stroke-width="4" stroke-linecap="round"/>
+</svg>

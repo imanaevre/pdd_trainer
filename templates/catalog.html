@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Банк вопросов{% endblock %}
+{% block content %}
+<div class="row">
+  <h1>Банк вопросов <span class="badge">{{ rows|length }}</span></h1>
+  <a class="btn" href="/questions/new">+ Добавить вопрос</a>
+</div>
+<section class="card">
+  <h2>Импорт из CSV</h2>
+  <p>Файл UTF-8 до 512 КБ с разделителем «;». Вопросы с тем же текстом пропускаются.
+    <a href="/questions/sample">Скачать образец</a></p>
+  <form method="post" class="row" action="/questions/import" enctype="multipart/form-data">
+    <input type="file" name="file" accept=".csv" aria-label="Файл CSV" required>
+    <button>Загрузить</button>
+  </form>
+</section>
+{% if rows %}
+<table>
+  <thead><tr><th>Тема</th><th>Вопрос</th></tr></thead>
+  <tbody>
+  {% for q in rows %}
+    <tr><td>{{ q.topic }}</td><td><a href="/questions/{{ q.id }}">{{ q.question }}</a></td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}

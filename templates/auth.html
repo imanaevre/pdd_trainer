@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Регистрация' if register else 'Вход' }}{% endblock %}
+{% block content %}
+<div class="auth card">
+  <section class="hero">
+    <div class="eyebrow">Тренажёр ПДД РФ</div>
+    <h1>Подготовка<br>к экзамену</h1>
+    <p>Решайте вопросы и разбирайте ошибки в отдельной тренировке.</p>
+  </section>
+  <form method="post" class="stack">
+    <h2>{{ 'Регистрация' if register else 'Вход в аккаунт' }}</h2>
+    {% if error %}<div role="alert" class="error">{{ error }}</div>{% endif %}
+    <label>Логин
+      <input name="username" value="{{ username }}" minlength="3" maxlength="30" autocomplete="username" required>
+      {% if register %}<small>От 3 до 30 букв, цифр или знаков _</small>{% endif %}
+    </label>
+    <label>Пароль
+      <input type="password" name="password" minlength="8" maxlength="128" required
+             autocomplete="{{ 'new-password' if register else 'current-password' }}">
+      {% if register %}<small>Не менее 8 символов</small>{% endif %}
+    </label>
+    <button>{{ 'Создать аккаунт' if register else 'Войти' }}</button>
+    {% if register %}
+    <p>Уже есть аккаунт? <a href="/login">Войти</a></p>
+    {% else %}
+    <p>Впервые здесь? <a href="/register">Зарегистрироваться</a></p>
+    {% endif %}
+  </form>
+</div>
+{% endblock %}

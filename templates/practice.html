@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% set heading = 'Повторение ошибок' if review else 'Тренировка' %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<div class="narrow">
+  <div class="row"><h1>{{ heading }}</h1><a href="/">На главную</a></div>
+  {% if rows %}
+  <section class="card" id="quiz">
+    <div class="row"><span class="tag" id="topic"></span><strong id="number"></strong></div>
+    <progress id="progress" max="{{ rows|length }}" value="0" aria-label="Отвечено"></progress>
+    <h2 id="question" tabindex="-1"></h2>
+    <div id="choices" class="stack"></div>
+    <div id="result" role="status" hidden>
+      <strong id="verdict"></strong>
+      <p id="explanation"></p>
+    </div>
+    <button id="next" hidden>Следующий вопрос →</button>
+  </section>
+  <section class="card" id="summary" hidden>
+    <h2 tabindex="-1">Тренировка завершена</h2>
+    <p id="score"></p>
+    <a class="btn" href="/">К моим результатам</a>
+  </section>
+  <script id="data" type="application/json">{{ rows|tojson }}</script>
+  <script src="/static/quiz.js"></script>
+  {% else %}
+  <section class="card">
+    <h2>{{ 'Ошибок для повторения нет' if review else 'В банке пока нет вопросов' }}</h2>
+    <a class="btn" href="/">Вернуться на главную</a>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Вопрос № {{ q.id }}{% endblock %}
+{% block content %}
+<div class="narrow">
+  <a href="/questions">← Банк вопросов</a>
+  <section class="card stack">
+    <div><span class="tag">{{ q.topic }}</span></div>
+    <h2>{{ q.question }}</h2>
+    <ol>{% for text in [q.a, q.b, q.c] %}<li>{{ text }} {% if loop.index == q.correct %}<strong>✓ Верно</strong>{% endif %}</li>{% endfor %}</ol>
+    <p>{{ q.explanation }}</p>
+    <div class="row">
+      <a class="btn" href="/questions/{{ q.id }}/edit">Изменить</a>
+      <form action="/questions/{{ q.id }}/delete" method="post" onsubmit="return confirm('Удалить вопрос и связанные с ним ошибки?')">
+        <button class="danger">Удалить</button>
+      </form>
+    </div>
+  </section>
+</div>
+{% endblock %}

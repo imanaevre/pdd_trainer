@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="eyebrow">Подготовка к экзамену</div>
+  <h1>Тренировка ПДД</h1>
+  {% if total %}
+    <p>Вопросов в подборке — {{ size }} из {{ total }}. После каждого ответа вы увидите пояснение к правилу.</p>
+    <a class="btn" href="/practice/all">Начать тренировку <span>→</span></a>
+  {% else %}
+    <p>Пока нет вопросов. Администратор может добавить их в банк.</p>
+  {% endif %}
+</section>
+<section class="card">
+  <div class="row">
+    <h2>Мои ошибки <span class="badge">{{ mistakes|length }}</span></h2>
+    {% if mistakes %}<a class="btn" href="/practice/mistakes">Повторить ошибки</a>{% endif %}
+  </div>
+  {% if mistakes %}
+    <p>Ответьте правильно, чтобы убрать вопрос из списка.</p>
+    <table>
+      <thead><tr><th>Тема</th><th>Вопрос</th></tr></thead>
+      <tbody>{% for q in mistakes %}<tr><td>{{ q.topic }}</td><td>{{ q.question }}</td></tr>{% endfor %}</tbody>
+    </table>
+  {% else %}
+    <p>Пока ошибок нет. Здесь появятся вопросы, на которые вы ответили неверно.</p>
+  {% endif %}
+</section>
+{% endblock %}
